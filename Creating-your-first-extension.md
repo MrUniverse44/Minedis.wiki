@@ -141,6 +141,41 @@ public class Example extends MinedisExtension {
 }
 ```
 
+command listener:
+```Java
+package me.blueslime.minedis.examples;
+
+import net.dv8tion.jda.api.EmbedBuilder;
+import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
+import net.dv8tion.jda.api.hooks.ListenerAdapter;
+import net.md_5.bungee.api.ProxyServer;
+
+import java.awt.*;
+
+public class CommandListener extends ListenerAdapter {
+    @Override
+    public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
+        if (event.getName().equals("online")) {
+            if (event.getGuild() == null) {
+                return;
+            }
+            int online = ProxyServer.getInstance().getPlayers().size();
+
+            event.replyEmbeds(
+                    new EmbedBuilder()
+                            .setTitle("Example")
+                            .setDescription("Currently " + online + " player(s) are online.")
+                            .setColor(Color.YELLOW)
+                            .setFooter("mc.spigotmc.org")
+                            .build()
+            ).setEphemeral(true).queue();
+            return;
+        }
+    }
+}
+
+```
+
 
 ## Cache
 you can handle shared caches with other extensions or with the own plugin using `getCache(Class<T> cache)` 
