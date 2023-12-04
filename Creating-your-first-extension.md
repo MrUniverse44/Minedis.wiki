@@ -73,6 +73,7 @@ You can call the Discord bot using 'Modules method' using the Controller module,
 `getModule(Controller.class).getBot()`
 
 usage example:
+
 ```Java
 package me.blueslime.minedis.examples;
 
